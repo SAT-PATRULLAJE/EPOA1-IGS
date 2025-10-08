@@ -1,0 +1,472 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Análisis Estadístico Delictual Cuatrimestral de Estación de Policias Area Uno - EPOA 1</title>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f9; }
+        .container { max-width: 800px; margin: auto; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .header { background-color: #1565c0; color: white; padding: 10px; font-size: 14px; font-weight: bold; margin-bottom: 20px; text-align: center; }
+        .chart-container { width: 100%; min-height: 300px; margin-bottom: 20px; }
+        h1 { font-size: 20px; text-align: center; color: #333; }
+        h2 { font-size: 18px; margin-top: 25px; text-align: center; color: #333; }
+        p { text-align: center; color: #555; }
+        .date-range { color: #555; margin-bottom: 30px; }
+        
+        /* Ajuste para centrar el resumen */
+        .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px; justify-content: center; }
+        .summary-box { border: 1px solid #ddd; padding: 15px; border-radius: 5px; background-color: #f9f9f9; text-align: center;}
+        
+        .summary-title { font-weight: bold; font-size: 16px; margin-bottom: 5px; }
+        .summary-value { font-size: 14px; }
+        .variation { font-weight: bold; margin-top: 10px; }
+        .variation-up { color: #d32f2f; }
+        .variation-down { color: #388e3c; }
+        .variation-stable { color: #757575; }
+        .table-container { overflow-x: auto; margin-bottom: 25px; }
+        
+        /* Ajuste para tablas más compactas */
+        table { width: 100%; border-collapse: collapse; min-width: 500px; }
+        th, td { border: 1px solid #ddd; padding: 5px; text-align: left; font-size: 11px; }
+        th { background-color: #f2f2f2; font-weight: bold; }
+        tbody tr:hover { background-color: #e0f2f1; cursor: pointer; }
+        .conclusion { font-style: italic; color: #555; text-align: center; padding: 10px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; margin-top: 10px; font-size: 14px; }
+        .conclusion strong { color: #1565c0; }
+        .footer { font-size: 10px; color: #777; margin-top: 40px; }
+        
+        /* Lógica Termográfica */
+        .muy-caliente { background-color: #f44336; color: white; font-weight: bold; }
+        .caliente { background-color: #ff9800; color: white; font-weight: bold; }
+        .frio { background-color: #48b8d4; color: white; font-weight: bold; }
+        .neutro { background-color: #ffeb3b; font-weight: bold; }
+
+        /* Media query para móviles */
+        @media (max-width: 600px) {
+          .summary-grid { grid-template-columns: 1fr; }
+          h1 { font-size: 16px; }
+          .container { padding: 10px; }
+          .chart-container { min-height: 250px; }
+          th, td { padding: 4px; font-size: 10px; }
+        }
+      </style>
+      <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+      <script type="text/javascript">
+        google.charts.load('current', {'packages':['corechart']});
+        google.charts.setOnLoadCallback(drawAllCharts);
+
+        function drawAllCharts() {
+          drawChartDelitos();
+          drawChartDias();
+          drawChartHorario();
+          drawChartDependencias();
+          drawChartLugares();
+        }
+
+        function drawChartDelitos() {
+          var data = google.visualization.arrayToDataTable([
+            ['Categoría', 'CUATRIMESTRE 1', 'CUATRIMESTRE 2'],
+            ['Robo Agrav. EGT', 2, 0],
+['Robo x Esca.', 1, 0],
+['Robo Agrav.', 39, 6],
+['Robo EGT', 16, 5],
+['Robo c/A.B.', 12, 6],
+['Robo c/A.F.', 6, 3],
+['Hurto Agrav.', 44, 23],
+['Robo', 125, 74],
+['Hurto EGT', 11, 8],
+['Hurto', 76, 57],
+['Robo en Banda', 4, 3]
+          ]);
+          var options = {
+            title: 'Análisis estadístico de los Delitos',
+            titleTextStyle: { fontSize: 16 },
+            legend: { position: 'top' },
+            colors: ['#1565c0', '#42a5f5'],
+            hAxis: { minValue: 0 },
+            bar: { groupWidth: '80%' }
+          };
+          var chart = new google.visualization.BarChart(document.getElementById('chart_delitos'));
+          chart.draw(data, options);
+        }
+
+        function drawChartDias() {
+          var data = google.visualization.arrayToDataTable([
+            ['Categoría', 'CUATRIMESTRE 1', 'CUATRIMESTRE 2'],
+            ['Jueves', 52, 14],
+['Domingo', 41, 15],
+['Lunes', 57, 22],
+['Martes', 48, 28],
+['Viernes', 52, 36],
+['Sábado', 42, 33],
+['Miércoles', 44, 37]
+          ]);
+          var options = {
+            title: 'Análisis por Día de la Semana',
+            titleTextStyle: { fontSize: 16 },
+            legend: { position: 'top' },
+            colors: ['#388e3c', '#81c784'],
+            curveType: 'function'
+          };
+          var chart = new google.visualization.LineChart(document.getElementById('chart_dias'));
+          chart.draw(data, options);
+        }
+
+        function drawChartHorario() {
+          var data = google.visualization.arrayToDataTable([
+            ['Categoría', 'CUATRIMESTRE 1', 'CUATRIMESTRE 2'],
+            ['🌙 Madrugada (00:00 - 05:59)', 69, 18],
+['🌤️ Mañana (06:00 - 11:59)', 86, 42],
+['🌆 Noche (18:00 - 23:59)', 83, 57],
+['☀️ Tarde (12:00 - 17:59)', 98, 68]
+          ]);
+          var options = {
+            title: 'Análisis por Rango Horario',
+            titleTextStyle: { fontSize: 16 },
+            legend: { position: 'top' },
+            colors: ['#ff8f00', '#ffb300'],
+            isStacked: true,
+            vAxis: { minValue: 0 },
+            bar: { groupWidth: '80%' }
+          };
+          var chart = new google.visualization.ColumnChart(document.getElementById('chart_horario'));
+          chart.draw(data, options);
+        }
+
+        function drawChartDependencias() {
+          var data = google.visualization.arrayToDataTable([
+            ['Categoría', 'CUATRIMESTRE 1', 'CUATRIMESTRE 2'],
+            ['Cria__2', 124, 46],
+['Cria__3', 123, 79],
+['Cria__1', 89, 60]
+          ]);
+          var options = {
+            title: 'Análisis por Dependencia',
+            titleTextStyle: { fontSize: 16 },
+            legend: { position: 'top' },
+            colors: ['#d32f2f', '#e57373'],
+            hAxis: { minValue: 0 },
+            bar: { groupWidth: '80%' }
+          };
+          var chart = new google.visualization.BarChart(document.getElementById('chart_dependencias'));
+          chart.draw(data, options);
+        }
+        
+        function drawChartLugares() {
+          var data = google.visualization.arrayToDataTable([
+            ['Categoría', 'CUATRIMESTRE 1', 'CUATRIMESTRE 2'],
+            ['Interior Transporte Publico', 3, 0],
+['Domicilio', 45, 16],
+['Entidad Bancaria', 2, 1],
+['Vía Pública', 204, 115],
+['Comercio', 80, 48],
+['Establecimiento Educativo', 2, 5]
+          ]);
+          var options = {
+            title: 'Análisis por Tipo de Lugar',
+            titleTextStyle: { fontSize: 16 },
+            legend: { position: 'top' },
+            colors: ['#6a1b9a', '#9575cd'],
+            hAxis: { minValue: 0 },
+            bar: { groupWidth: '80%' }
+          };
+          var chart = new google.visualization.BarChart(document.getElementById('chart_lugares'));
+          chart.draw(data, options);
+        }
+      </script>
+    </head>
+    <body>
+      <div class="container">
+        <h1>Análisis Estadístico Delictual Cuatrimestral de Estación de Policias Area Uno - EPOA 1</h1>
+        <h2>📅 COMPARATIVA DEL PERÍODO</h2>
+        <p class="date-range">CUATRIMESTRE del 1/1/2025 al 30/4/2025 Vs. CUATRIMESTRE del 1/5/2025 al 31/8/2025</p>
+        
+        
+    <div class="summary-grid">
+      <div class="summary-box">
+        <div class="summary-title">Total Delitos</div>
+        <div class="summary-value">CUATRIMESTRE 1: 336 | CUATRIMESTRE 2: 185</div>
+        <div class="variation variation-down">▼ 45% (-151)</div>
+      </div>
+  
+    <div class="summary-box">
+      <div class="summary-title">Estabilidad del Delito</div>
+      <div class="summary-value">CUATRIMESTRE 2</div>
+      <div class="variation">Media</div>
+    </div>
+  
+        <div></div>
+        <div></div>
+      </div>
+        
+        
+    <div class="header">📊 ANÁLISIS POR TIPO DE DELITO</div>
+    <div id="chart_delitos" class="chart-container"></div>
+    <div class="table-container">
+      <table>
+        <thead>
+           <tr>
+            <th>Categoría</th>
+            <th>CUATRIMESTRE 1</th>
+            <th>CUATRIMESTRE 2</th>
+            <th>📊 Variación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+              <td>Robo Agrav. EGT</td>
+              <td>2</td>
+              <td>0</td>
+              <td class="frio">▼ 100% (-2)</td>
+            </tr><tr>
+              <td>Robo x Esca.</td>
+              <td>1</td>
+              <td>0</td>
+              <td class="frio">▼ 100% (-1)</td>
+            </tr><tr>
+              <td>Robo Agrav.</td>
+              <td>39</td>
+              <td>6</td>
+              <td class="frio">▼ 85% (-33)</td>
+            </tr><tr>
+              <td>Robo EGT</td>
+              <td>16</td>
+              <td>5</td>
+              <td class="frio">▼ 69% (-11)</td>
+            </tr><tr>
+              <td>Robo c/A.B.</td>
+              <td>12</td>
+              <td>6</td>
+              <td class="frio">▼ 50% (-6)</td>
+            </tr><tr>
+              <td>Robo c/A.F.</td>
+              <td>6</td>
+              <td>3</td>
+              <td class="frio">▼ 50% (-3)</td>
+            </tr><tr>
+              <td>Hurto Agrav.</td>
+              <td>44</td>
+              <td>23</td>
+              <td class="frio">▼ 48% (-21)</td>
+            </tr><tr>
+              <td>Robo</td>
+              <td>125</td>
+              <td>74</td>
+              <td class="frio">▼ 41% (-51)</td>
+            </tr><tr>
+              <td>Hurto EGT</td>
+              <td>11</td>
+              <td>8</td>
+              <td class="frio">▼ 27% (-3)</td>
+            </tr><tr>
+              <td>Hurto</td>
+              <td>76</td>
+              <td>57</td>
+              <td class="frio">▼ 25% (-19)</td>
+            </tr><tr>
+              <td>Robo en Banda</td>
+              <td>4</td>
+              <td>3</td>
+              <td class="frio">▼ 25% (-1)</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="conclusion">El análisis de delitos muestra una tendencia ▼ 45%. Mientras que la mayor disminución fue en <strong>Robo Agrav. EGT (▼ 100% (-2))</strong>.</div>
+  
+        
+    <div class="header">📅 ANÁLISIS POR DÍA DE LA SEMANA</div>
+    <div id="chart_dias" class="chart-container"></div>
+    <div class="table-container">
+      <table>
+        <thead>
+           <tr>
+            <th>Categoría</th>
+            <th>CUATRIMESTRE 1</th>
+            <th>CUATRIMESTRE 2</th>
+            <th>📊 Variación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+              <td>Jueves</td>
+              <td>52</td>
+              <td>14</td>
+              <td class="frio">▼ 73% (-38)</td>
+            </tr><tr>
+              <td>Domingo</td>
+              <td>41</td>
+              <td>15</td>
+              <td class="frio">▼ 63% (-26)</td>
+            </tr><tr>
+              <td>Lunes</td>
+              <td>57</td>
+              <td>22</td>
+              <td class="frio">▼ 61% (-35)</td>
+            </tr><tr>
+              <td>Martes</td>
+              <td>48</td>
+              <td>28</td>
+              <td class="frio">▼ 42% (-20)</td>
+            </tr><tr>
+              <td>Viernes</td>
+              <td>52</td>
+              <td>36</td>
+              <td class="frio">▼ 31% (-16)</td>
+            </tr><tr>
+              <td>Sábado</td>
+              <td>42</td>
+              <td>33</td>
+              <td class="frio">▼ 21% (-9)</td>
+            </tr><tr>
+              <td>Miércoles</td>
+              <td>44</td>
+              <td>37</td>
+              <td class="neutro">▼ 16% (-7)</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="conclusion">El análisis de días de la semana muestra una tendencia ▼ 45%. Mientras que la mayor disminución fue en <strong>Jueves (▼ 73% (-38))</strong>.</div>
+  
+        
+    <div class="header">🕒 ANÁLISIS POR RANGO HORARIO</div>
+    <div id="chart_horario" class="chart-container"></div>
+    <div class="table-container">
+      <table>
+        <thead>
+           <tr>
+            <th>Categoría</th>
+            <th>CUATRIMESTRE 1</th>
+            <th>CUATRIMESTRE 2</th>
+            <th>📊 Variación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+              <td>🌙 Madrugada (00:00 - 05:59)</td>
+              <td>69</td>
+              <td>18</td>
+              <td class="frio">▼ 74% (-51)</td>
+            </tr><tr>
+              <td>🌤️ Mañana (06:00 - 11:59)</td>
+              <td>86</td>
+              <td>42</td>
+              <td class="frio">▼ 51% (-44)</td>
+            </tr><tr>
+              <td>🌆 Noche (18:00 - 23:59)</td>
+              <td>83</td>
+              <td>57</td>
+              <td class="frio">▼ 31% (-26)</td>
+            </tr><tr>
+              <td>☀️ Tarde (12:00 - 17:59)</td>
+              <td>98</td>
+              <td>68</td>
+              <td class="frio">▼ 31% (-30)</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="conclusion">El análisis de rangos horarios muestra una tendencia ▼ 45%. Mientras que la mayor disminución fue en <strong>🌙 Madrugada (00:00 - 05:59) (▼ 74% (-51))</strong>.</div>
+  
+        
+    <div class="header">📍 ANÁLISIS POR DEPENDENCIA</div>
+    <div id="chart_dependencias" class="chart-container"></div>
+    <div class="table-container">
+      <table>
+        <thead>
+           <tr>
+            <th>Categoría</th>
+            <th>CUATRIMESTRE 1</th>
+            <th>CUATRIMESTRE 2</th>
+            <th>📊 Variación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+              <td>Cria__2</td>
+              <td>124</td>
+              <td>46</td>
+              <td class="frio">▼ 63% (-78)</td>
+            </tr><tr>
+              <td>Cria__3</td>
+              <td>123</td>
+              <td>79</td>
+              <td class="frio">▼ 36% (-44)</td>
+            </tr><tr>
+              <td>Cria__1</td>
+              <td>89</td>
+              <td>60</td>
+              <td class="frio">▼ 33% (-29)</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="conclusion">El análisis de dependencias muestra una tendencia ▼ 45%. Mientras que la mayor disminución fue en <strong>Cria__2 (▼ 63% (-78))</strong>.</div>
+  
+        
+    <div class="header">🏠 ANÁLISIS POR TIPO DE LUGAR</div>
+    <div id="chart_lugares" class="chart-container"></div>
+    <div class="table-container">
+      <table>
+        <thead>
+           <tr>
+            <th>Categoría</th>
+            <th>CUATRIMESTRE 1</th>
+            <th>CUATRIMESTRE 2</th>
+            <th>📊 Variación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+              <td>Interior Transporte Publico</td>
+              <td>3</td>
+              <td>0</td>
+              <td class="frio">▼ 100% (-3)</td>
+            </tr><tr>
+              <td>Domicilio</td>
+              <td>45</td>
+              <td>16</td>
+              <td class="frio">▼ 64% (-29)</td>
+            </tr><tr>
+              <td>Entidad Bancaria</td>
+              <td>2</td>
+              <td>1</td>
+              <td class="frio">▼ 50% (-1)</td>
+            </tr><tr>
+              <td>Vía Pública</td>
+              <td>204</td>
+              <td>115</td>
+              <td class="frio">▼ 44% (-89)</td>
+            </tr><tr>
+              <td>Comercio</td>
+              <td>80</td>
+              <td>48</td>
+              <td class="frio">▼ 40% (-32)</td>
+            </tr><tr>
+              <td>Establecimiento Educativo</td>
+              <td>2</td>
+              <td>5</td>
+              <td class="caliente">▲ 150% (+3)</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="conclusion">El análisis de tipos de lugar muestra una tendencia ▼ 45%. El mayor aumento de hechos se registró en <strong>Establecimiento Educativo (▲ 150% (+3))</strong>. Mientras que la mayor disminución fue en <strong>Interior Transporte Publico (▼ 100% (-3))</strong>.</div>
+  
+
+        <hr style="border: 1px solid #eee;">
+        <div class="conclusion">
+          <p><strong>🏁 CONCLUSIÓN GENERAL:</strong> En conclusión, el período muestra un **disminución (▼ 45% (-151))** en la totalidad de hechos delictivos. Se recomienda prestar especial atención a las tendencias identificadas en los análisis detallados.</p>
+        </div>
+
+        <div class="footer">
+          <p>📌 Fuente: Hechos delictivos Reales constatados con intervención directa de efectivos policiales, y cargados al S.A.T. (Sistema de Alerta Temprana) - JPSD I</p>
+          <p>📎 Of. Virtual de análisis estadístico delictivo y operacional</p>
+          <p>👤 Of. Ppal. Lic. González Sebastian</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  
